@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+
+min-height:100vh;
+
+background:linear-gradient(
+-45deg,
+#0f172a,
+#312e81,
+#7c3aed,
+#2563eb,
+#9333ea,
+#ec4899
+);
+
+background-size:500% 500%;
+
+animation:gradient 15s ease infinite;
+
+overflow-x:hidden;
+
+}
+
+@keyframes gradient{
+
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+
+}
+
+/* Navbar */
+
+.navbar{
+
+background:rgba(0,0,0,.35)!important;
+backdrop-filter:blur(15px);
+
+}
+
+/* Glass Card */
+
+.glass{
+
+background:rgba(255,255,255,.10);
+
+backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,.2);
+
+border-radius:20px;
+
+box-shadow:0 20px 40px rgba(0,0,0,.35);
+
+animation:fadeUp 1s ease;
+
+}
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+transform:translateY(60px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+/* Floating Bubbles */
+
+.bubble{
+
+position:absolute;
+
+border-radius:50%;
+
+background:rgba(255,255,255,.12);
+
+animation:float 18s linear infinite;
+
+}
+
+.b1{
+
+width:120px;
+height:120px;
+left:10%;
+bottom:-120px;
+
+}
+
+.b2{
+
+width:70px;
+height:70px;
+left:40%;
+bottom:-100px;
+animation-delay:5s;
+
+}
+
+.b3{
+
+width:150px;
+height:150px;
+left:80%;
+bottom:-150px;
+animation-delay:9s;
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0);
+opacity:0;
+
+}
+
+20%{
+
+opacity:.4;
+
+}
+
+100%{
+
+transform:translateY(-120vh);
+opacity:0;
+
+}
+
+}
+
+.stat-card{
+
+background:rgba(255,255,255,.15);
+
+border-radius:15px;
+
+padding:25px;
+
+transition:.4s;
+
+color:white;
+
+height:100%;
+
+}
+
+.stat-card:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 15px 25px rgba(0,0,0,.3);
+
+}
+
+.btn{
+
+border-radius:30px;
+
+padding:12px 30px;
+
+font-weight:bold;
+
+}
+
+h1,h2,h3,h4,h5,p,li{
+
+color:white;
+
+}
+
+.alert{
+
+background:rgba(255,255,255,.15);
+
+border:none;
+
+color:white;
+
+backdrop-filter:blur(15px);
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Floating Bubbles -->
+
+<div class="bubble b1"></div>
+<div class="bubble b2"></div>
+<div class="bubble b3"></div>
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-dark">
+
+<div class="container">
+
+<a class="navbar-brand fw-bold fs-3" href="/">
+
+🔐 Django Authentication App
+
+</a>
+
+<a href="{% url 'logout' %}" class="btn btn-danger">
+
+Logout
+
+</a>
+
+</div>
+
+</nav>
+
+<div class="container py-5">
+
+<!-- Welcome Card -->
+
+<div class="glass p-5 text-center mb-5">
+
+{% if is_admin %}
+
+<h1>
+
+👑 Welcome Admin {{ username }}
+
+</h1>
+
+{% else %}
+
+<h1>
+
+🎉 Welcome {{ username }}
+
+</h1>
+
+{% endif %}
+
+<p class="lead mt-3">
+
+You have successfully logged into your secure dashboard.
+
+</p>
+
+</div>
+
+<!-- Statistics -->
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<div class="stat-card text-center">
+
+<h1>👤</h1>
+
+<h4>User</h4>
+
+<p>{{ username }}</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="stat-card text-center">
+
+<h1>🔐</h1>
+
+<h4>Status</h4>
+
+<p>Authenticated</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="stat-card text-center">
+
+<h1>🛡️</h1>
+
+<h4>Security</h4>
+
+<p>Protected by Django Authentication</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Permissions -->
+
+<div class="glass p-4 mt-5">
+
+<h3 class="mb-4">
+
+🚀 Dashboard Features
+
+</h3>
+
+{% if is_admin %}
+
+<div class="alert">
+
+<h4>👑 Administrator Access</h4>
+
+<p>
+
+You have full administrative privileges.
+
+</p>
+
+<ul>
+
+<li>✔ Manage Users</li>
+
+<li>✔ Create New Users</li>
+
+<li>✔ Modify User Permissions</li>
+
+<li>✔ Access Django Admin Panel</li>
+
+<li>✔ View All Application Data</li>
+
+</ul>
+
+<a href="/admin/" class="btn btn-warning mt-3">
+
+Open Admin Panel
+
+</a>
+
+</div>
+
+{% else %}
+
+<div class="alert">
+
+<h4>👤 Regular User</h4>
+
+<p>
+
+Welcome to your secure dashboard.
+
+</p>
+
+<ul>
+
+<li>✔ Login Securely</li>
+
+<li>✔ Logout Securely</li>
+
+<li>✔ View Dashboard</li>
+
+<li>✔ Access Personal Account</li>
+
+<li>✔ Protected Authentication</li>
+
+</ul>
+
+</div>
+
+{% endif %}
+
+</div>
+
+<!-- Footer -->
+
+<div class="text-center mt-5">
+
+<p>
+
+© 2026 Django Authentication Project | Built with ❤️ using Django & Bootstrap
+
+</p>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
